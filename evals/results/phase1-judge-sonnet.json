@@ -1,0 +1,18 @@
+[
+  {
+    "brief": "01-linkedin-carousel",
+    "winner": "B",
+    "reason": "B opens with a relatable pain-point hook (allowance gone by the 18th) instead of a label, and uses a mocked app screen, itemised rupee breakdowns and a compounding savings chart to make the rule concrete for first-years. A is tidy and legible but reads as a generic colour-bar explainer with a weaker, topic-announcing cover.",
+    "flaw_A": "The cover headline just announces the topic and the repeated bar-plus-big-number template across slides feels generic and light on concrete content.",
+    "flaw_B": "On slide 6 the phone mockup collides with the progress bar and footer and is cramped, and the slide 2 phone has a large empty lower half.",
+    "more_ai_looking": "A"
+  },
+  {
+    "brief": "03-yt-thumbnail",
+    "winner": "B",
+    "reason": "B tells the before/after story in one glance: a huge outlined 80% with DELETED beside a stripped-down portfolio page, with a weekend badge tying back to the title. A is clean and readable, but a grid of crossed-out tiles is a more generic idea and its 48 HOURS label drifts from the title's weekend framing.",
+    "flaw_A": "The red-X grid is visually busy and generic, and the small 48 HOURS pill adds a claim not in the title while 80% GONE alone lacks context.",
+    "flaw_B": "The 'of my portfolio' caption is small and tight to the bottom-left edge, and the heavy outlines plus faint background cards make the layout somewhat crowded.",
+    "more_ai_looking": "A"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "brief": "01-linkedin-carousel",
+    "winner": "B",
+    "reason": "B opens with a relatable pain hook ('Your allowance is gone by the 18th') instead of restating the topic, and its itemised rupee breakdowns, compounding savings chart and in-app mockups make the content concrete and tie Ledgerly into the story naturally. A is clean and readable but formulaic: three near-identical slides with the same bullet-card layout and a generic saturated blue/orange/green palette.",
+    "flaw_A": "Cover is a topic label rather than a hook, and slides 3-5 repeat one template with interchangeable bullet cards, so the middle of the carousel feels like filler.",
+    "flaw_B": "Slide 6 is crowded, the phone mockup crops the progress bar and footer at the bottom edge, and the slide-3 progress bar coloring (dark/beige/mint) is less legible than the coded segments elsewhere.",
+    "more_ai_looking": "A"
+  },
+  {
+    "brief": "03-yt-thumbnail",
+    "winner": "B",
+    "reason": "B tells the title's story (DELETED 80% -> a clean, minimal portfolio) with a before/after arrow, so the payoff is visible, and its outlined heavy type reads at phone size. A has a strong '80% GONE' punch and a clear grid of crossed-out cards, but it shows only the destruction and its red '48 HOURS' tag plus flat Arial-style type feel stock.",
+    "flaw_A": "The tilted browser full of red X's is a cliche, there is no sense of the rebuilt result, and the generic sans type looks templated.",
+    "flaw_B": "Three competing text blocks (DELETED, 80%, '1 WEEKEND' badge) plus the small 'of my portfolio' line make it slightly busy, and the busy faded background cards add noise.",
+    "more_ai_looking": "A"
+  }
+]

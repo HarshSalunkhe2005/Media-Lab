@@ -1,0 +1,1 @@
+Scores: hierarchy 8, legibility 8, concept 8, contrast 9, composition 8. Smell test: drawn shapes (no photo; stated: flat UI mock, no glow/gradient), one typeface family, no effects, no cliche. Verdict: ship.

@@ -77,3 +77,5 @@ Weak (to be confirmed by Phase 0):
 - 03:38: pair 05 done (skill: CC0 photo, check passed); plain 06 done. Running: skill 06, plain 07.
 - 03:40: plain 07 done. Running: skill 06, plain 08. Remaining: skill 07, skill 08, judging, checks.
 - 03:50: Phase 0 DONE. Skill 1 / plain 4 / split 3 (evals/results/phase0.md). Stopped for review; not pushed.
+- 04:20: Phase 1 build done and committed (a13ebb3, 1.2.0): gated SKILL.md (132 lines), composition.md, templates/, review + captions + empty-band checks, fill pass (11 of 24 templates rendered half-empty). Tests 28 OK, build OK. Running: skill-p1 re-runs of 01 and 03.
+- 04:12: Phase 1 eval: carousel flipped to a skill win (both judges), thumbnail still plain (both). Bar 2/2 NOT met (1/2). evals/results/phase1.md. Stopped for review; not pushed.
