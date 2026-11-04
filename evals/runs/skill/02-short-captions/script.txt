@@ -1,0 +1,6 @@
+Your phone does not lose battery in the cold. It hides it.
+Inside, the battery is a chemical reaction, and cold slows that reaction right down.
+Ions move like honey instead of water, so the battery cannot push out power fast.
+The phone sees the voltage sag and panics, then shuts down at thirty percent.
+Warm it in your pocket, and that missing charge comes right back.
+Small Physics. Follow for more.

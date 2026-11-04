@@ -1,0 +1,76 @@
+{
+  "kind": "carousel",
+  "theme": "explainer",
+  "size": "4:5",
+  "handle": "@ledgerly.app",
+  "pdf": true,
+  "slides": [
+    {
+      "kind": "cover",
+      "kicker": "Ledgerly for first-years",
+      "title": "The 50/30/20 rule in 6 slides",
+      "colors": {
+        "bg": "#17181a",
+        "fg": "#f7f6f2",
+        "muted": "#a8abb0"
+      }
+    },
+    {
+      "kind": "bars",
+      "title": "Rs 10,000 a month, split three ways",
+      "data": [
+        [
+          "Needs 50%",
+          5000
+        ],
+        [
+          "Wants 30%",
+          3000
+        ],
+        [
+          "Savings 20%",
+          2000
+        ]
+      ],
+      "highlight": "Savings 20%",
+      "fmt": "Rs {}"
+    },
+    {
+      "kind": "compare",
+      "title": "Needs or wants?",
+      "left": [
+        "Needs",
+        "Hostel or PG rent, mess fees, bus pass, phone recharge, printouts for lab"
+      ],
+      "right": [
+        "Wants",
+        "Zomato at 1 AM, a third streaming plan, the fest merch, a new case"
+      ]
+    },
+    {
+      "kind": "point", "n": "20%",
+      "title": "Savings go first, not last",
+      "body": "Move 20% the day your money lands. What's left is what you spend, not what you hope is left."
+    },
+    {
+      "kind": "checklist",
+      "title": "Try it this month",
+      "items": [
+        "[ ] Write down what comes in",
+        "[ ] Sort last month's spends into 3 piles",
+        "[ ] Move the 20% on day one",
+        "[ ] Check the wants pile on the 15th"
+      ]
+    },
+    {
+      "kind": "cta",
+      "ask": "Save this for the day your money lands",
+      "why": "Then send it to the friend who is broke by the 12th",
+      "colors": {
+        "bg": "#17181a",
+        "fg": "#f7f6f2",
+        "muted": "#a8abb0"
+      }
+    }
+  ]
+}

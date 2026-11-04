@@ -70,3 +70,10 @@ Weak (to be confirmed by Phase 0):
 ## 4. Checkpoints
 
 - 5 Nov 03:30: plan and briefs written; fixture `evals/fixtures/bland-post.png` made. Next: run pairs 01-08.
+- 03:30: pair 01 done (plain: 6 PNG + PDF via own Pillow script; a hook injected AGENTS.md into the plain agent, it says it ignored it. skill: 6 PNG + PDF via medialab spec; its own check FAILed contrast-at-160px on 5 slides). Running: 02 plain + skill.
+- 03:31: pair 02 done (plain 21.5 s, skill 28.2 s; both TTS + word captions; skill agent viewed only 1 of 3 frames). Running: 03 skill + plain.
+- 03:32: pair 03 done (skill agent did not run medialab check). Running: 04 skill + plain.
+- 03:34: pair 04 done (skill: CC0 photo + Oswald, check passed). plain 05 done. Running: skill 05, plain 06.
+- 03:38: pair 05 done (skill: CC0 photo, check passed); plain 06 done. Running: skill 06, plain 07.
+- 03:40: plain 07 done. Running: skill 06, plain 08. Remaining: skill 07, skill 08, judging, checks.
+- 03:50: Phase 0 DONE. Skill 1 / plain 4 / split 3 (evals/results/phase0.md). Stopped for review; not pushed.

@@ -1,0 +1,26 @@
+plain | 01-linkedin-carousel | slide-01.png | FAIL=0 WARN=0 
+plain | 01-linkedin-carousel | slide-02.png | FAIL=0 WARN=0 
+plain | 01-linkedin-carousel | slide-03.png | FAIL=0 WARN=0 
+plain | 01-linkedin-carousel | slide-04.png | FAIL=0 WARN=0 
+plain | 01-linkedin-carousel | slide-05.png | FAIL=0 WARN=0 
+plain | 01-linkedin-carousel | slide-06.png | FAIL=0 WARN=1 contrast at 160 px: 
+plain | 02-short-captions | short.mp4 | FAIL=0 WARN=2 faststart: ; loudness: 
+plain | 03-yt-thumbnail | thumb.png | FAIL=0 WARN=0 
+plain | 04-event-poster | poster.png | FAIL=0 WARN=0 
+plain | 05-quote-card | quote.png | FAIL=1 WARN=0 contrast at 160 px: 
+plain | 06-launch-video | launch.mp4 | FAIL=0 WARN=1 loudness: 
+plain | 07-ig-story | story.png | FAIL=0 WARN=0 
+plain | 08-redesign-bland | redesign.png | FAIL=0 WARN=0 
+skill | 01-linkedin-carousel | 01.png | FAIL=1 WARN=0 contrast at 160 px: 
+skill | 01-linkedin-carousel | 02.png | FAIL=0 WARN=0 
+skill | 01-linkedin-carousel | 03.png | FAIL=1 WARN=0 contrast at 160 px: 
+skill | 01-linkedin-carousel | 04.png | FAIL=0 WARN=1 contrast at 160 px: 
+skill | 01-linkedin-carousel | 05.png | FAIL=1 WARN=0 contrast at 160 px: 
+skill | 01-linkedin-carousel | 06.png | FAIL=1 WARN=0 contrast at 160 px: 
+skill | 02-short-captions | short.mp4 | FAIL=0 WARN=0 
+skill | 03-yt-thumbnail | thumb.png | FAIL=0 WARN=0 
+skill | 04-event-poster | poster.png | FAIL=0 WARN=0 
+skill | 05-quote-card | quote.png | FAIL=0 WARN=0 
+skill | 06-launch-video | launch.mp4 | FAIL=0 WARN=0 
+skill | 07-ig-story | story.png | FAIL=0 WARN=1 contrast at 160 px: 
+skill | 08-redesign-bland | redesign.png | FAIL=0 WARN=0 
