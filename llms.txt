@@ -17,6 +17,7 @@
 - [Edit](plugins/media-lab/skills/media-lab/playbook/04-edit.md)
 - [Verify + solved bugs](plugins/media-lab/skills/media-lab/playbook/05-verify.md)
 - [Voice](plugins/media-lab/skills/media-lab/playbook/voice.md)
+- [Composition: fill rules, hero, density targets, hook/thumbnail/caption gates](plugins/media-lab/skills/media-lab/playbook/composition.md)
 - [Taste: AI look vs human look + smell test](plugins/media-lab/skills/media-lab/playbook/taste.md)
 - [Event coverage](plugins/media-lab/skills/media-lab/playbook/06-event-coverage.md)
 
@@ -28,6 +29,12 @@
 - [Launch video](plugins/media-lab/skills/media-lab/formats/launch-video.md)
 - [Thumbnails + text overlay checklist](plugins/media-lab/skills/media-lab/formats/thumbnail.md)
 - [Stories: safe zones, poll / countdown / link frames](plugins/media-lab/skills/media-lab/formats/stories.md)
+
+## Templates (workflow artifacts)
+- [Brief card](plugins/media-lab/skills/media-lab/templates/brief-card.md)
+- [Concepts](plugins/media-lab/skills/media-lab/templates/concepts.md)
+- [Critique report](plugins/media-lab/skills/media-lab/templates/critique-report.md)
+- [Handoff](plugins/media-lab/skills/media-lab/templates/handoff.md)
 
 ## Hooks
 - [Hooks, endings, caption templates](plugins/media-lab/skills/media-lab/hooks/hooks.md)

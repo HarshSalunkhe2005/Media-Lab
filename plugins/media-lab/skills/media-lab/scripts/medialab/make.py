@@ -65,7 +65,7 @@ def build(spec: dict, out: str | Path, base: str | Path = ".", preview: bool = F
         for i, s in enumerate(slides, 1):
             s = {**shared, **_resolve(s, Path(base)), "_index": i, "_total": len(slides)}
             st = _theme({**spec, **{k: s[k] for k in ("theme", "colors", "fonts") if k in s}})
-            img = brandkit.stamp(stills.KINDS[s["kind"]](s, st), s)
+            img = brandkit.stamp(fill_frame(stills.KINDS[s["kind"]](s, st), s), s)
             imgs.append(img.convert("RGB"))
             paths.append(_save(img, out / f"{i:02d}.png", preview))
         if spec.get("pdf"):
@@ -74,7 +74,7 @@ def build(spec: dict, out: str | Path, base: str | Path = ".", preview: bool = F
             paths.append(pdf)
         return paths
     if kind in stills.KINDS:
-        return [_save(brandkit.stamp(stills.KINDS[kind](spec, t), spec), out, preview)]
+        return [_save(brandkit.stamp(fill_frame(stills.KINDS[kind](spec, t), spec), spec), out, preview)]
     if kind in video.KINDS:
         out.parent.mkdir(parents=True, exist_ok=True)
         res = video.KINDS[kind]({**spec, "preview": preview or spec.get("preview", False)}, t, out)
@@ -82,6 +82,40 @@ def build(spec: dict, out: str | Path, base: str | Path = ".", preview: bool = F
             video.overlay_logo(res, spec)
         return [res]
     raise KeyError(f"unknown kind {kind!r}; run `medialab kinds`")
+
+
+def fill_frame(img, spec):
+    """Composition pass for flat-background stills: if the layout leaves one empty block of 30%+ of the height
+    (playbook/composition.md), enlarge the content block (up to 1.5x) and centre it, keeping corner counters and handles
+    in place. Photo backgrounds and layouts that already fill the frame are returned unchanged. "fill": false opts out."""
+    from PIL import Image, ImageChops
+    from .check import empty_band
+    if spec.get("photo") or spec.get("fill") is False or empty_band(img.convert("RGB")).status == "PASS":
+        return img
+    rgb = img.convert("RGB")
+    W, H = rgb.size
+    corner = rgb.crop((4, H // 2 - 10, 24, H // 2 + 10)).resize((1, 1), Image.BOX).getpixel((0, 0))
+    edge = 150  # keep the moved block clear of the corner counter and the bottom handle
+    diff = ImageChops.difference(rgb, Image.new("RGB", (W, H), corner)).convert("L").point(lambda v: 255 if v > 48 else 0)
+    diff.paste(0, (W - 320, 0, W, 150))   # slide counter / logo corner
+    diff.paste(0, (0, H - 120, W, H))     # handle line
+    box = diff.getbbox()
+    if not box:
+        return img
+    x0, y0, x1, y1 = box
+    block = img.crop((x0, y0, x1, y1))
+    s = min((W - 2 * 96) / max(1, x1 - x0), (H - 2 * edge - 40) / max(1, y1 - y0), 1.5)
+    s = max(1.0, s)
+    if s > 1.0:
+        block = block.resize((round(block.width * s), round(block.height * s)), Image.LANCZOS)
+    out = img.copy()
+    blank = Image.new(img.mode, (x1 - x0 + 2, y1 - y0 + 2), corner if img.mode == "RGB" else corner + (255,))
+    out.paste(blank, (x0 - 1, y0 - 1))
+    nx = min(x0, W - 96 - block.width) if s > 1 else x0
+    nx = max(96 if x0 >= 96 else x0, nx)
+    ny = round((H - block.height) * 0.46)
+    out.paste(block, (nx, max(edge, ny)))
+    return out
 
 
 def _save(img, out: Path, preview: bool) -> Path:

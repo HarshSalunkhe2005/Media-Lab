@@ -2,6 +2,31 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions follow the plugin (`plugins/media-lab/.claude-plugin/plugin.json`).
 
+## 1.2.0
+
+### Changed
+- SKILL.md is now a gated workflow with three modes (Make, Redesign, Critique). The steps are brief card → three
+  concepts → render → frame-by-frame review → automated checks (any FAIL blocks) → critique → handoff, and each step
+  writes an artifact. This came from the Phase 0 blind evals, where the skill lost 4 of 8 briefs to half-empty frames,
+  missing visual ideas, unreadable thumbnails and skipped checks.
+- `medialab make`: flat-background stills whose layout left an empty block of 30% or more are now enlarged and
+  centred. Without this, 11 of the 24 still templates rendered half empty. Opt out with `"fill": false`.
+- `scripts/captions.py --script` (and `make_short.py`): caption chunks break at sentence ends, so you no longer get
+  chunks like "POWER FAST THE".
+
+### Added
+- `playbook/composition.md`: five fill rules (no empty half, a hero on every slide or frame, show the product, one
+  visual idea, density targets), when to illustrate, photograph, use type only or mock UI, and the hook, thumbnail
+  and caption gates.
+- `templates/`: brief card, concepts, critique report and handoff.
+- `medialab check`: an "empty band" composition check (WARN at 30%, FAIL at 40% of the height in one empty block,
+  calibrated on the Phase 0 outputs). Video checks sample the start, middle and end.
+- `medialab review <file|folder>`: a contact sheet of every slide or frame, 160 px previews, and a review.md table to
+  fill in.
+- `medialab captions script.txt captions.ass`: checks captions against the script for missing, extra or reordered
+  words and for chunks that cross a sentence end.
+- `evals/`: Phase 0 baseline (8 briefs, skill vs plain agent, two blind judges) and Phase 1 re-runs.
+
 ## 1.1.1
 
 ### Fixed

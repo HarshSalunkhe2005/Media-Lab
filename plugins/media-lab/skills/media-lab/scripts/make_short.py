@@ -85,7 +85,7 @@ def main() -> None:
     (out / "list.txt").write_text("".join(f"file '{p}'\n" for p in parts), encoding="utf-8")
     run(["-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "visual.mp4"], out)
 
-    (out / "captions.ass").write_text(build(words, "Arial", 84, 3, 1320, "&H00FFFFFF", "&H0000E5FF"), encoding="utf-8")
+    (out / "captions.ass").write_text(build(words, "Arial", 84, 3, 1320, "&H00FFFFFF", "&H0000E5FF", script=" ".join(beats)), encoding="utf-8")
     # hook title for the first 2.2 s: wrapped to fit the safe zone, real font file (no fontconfig on Windows)
     # one drawtext per line: multi-line textfile draws a box glyph at each line break in ffmpeg 8 on Windows
     lines = textwrap.wrap(beats[0].upper(), 20)

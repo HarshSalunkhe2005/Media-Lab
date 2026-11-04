@@ -57,6 +57,12 @@ def main(argv=None) -> int:
     c.add_argument("file")
     c.add_argument("--platform", "-p", required=True, choices=sorted(PLATFORMS))
     c.add_argument("--json", action="store_true")
+    r = sub.add_parser("review", help="contact sheet + 160 px previews + review.md for the look-at-every-frame gate")
+    r.add_argument("file", help="an image, a video, or a folder of slides")
+    r.add_argument("-o", "--out", default="review", help="output folder (default: review/)")
+    cc = sub.add_parser("captions", help="check burned-in captions against the script (word order, missing words)")
+    cc.add_argument("script", help="script text file")
+    cc.add_argument("captions", help="ASS subtitle file or words JSON")
     sub.add_parser("kinds", help="list every kind a spec can use")
     sub.add_parser("themes", help="list themes (one per world)")
     e = sub.add_parser("example", help="print a starter spec for a kind")
@@ -76,6 +82,22 @@ def main(argv=None) -> int:
         res = check(a.file, a.platform)
         print(report(a.file, a.platform, res, a.json))
         return 1 if any(r.status == "FAIL" for r in res) else 0
+    if a.cmd == "review":
+        from medialab.review import review
+        for p in review(a.file, a.out):
+            print(p)
+        return 0
+    if a.cmd == "captions":
+        from medialab.captions_check import caption_chunks, caption_words, compare
+        res = compare(Path(a.script).read_text(encoding="utf-8"), caption_words(a.captions), caption_chunks(a.captions))
+        print(f"  {res['status']:4s}  captions vs script   match {res['match']:.0%} ({res['caption_words']} of {res['script_words']} words)")
+        if res["first_difference"]:
+            print(f"        first difference: {res['first_difference']}")
+        for c in res["crosses_sentence"][:5]:
+            print(f"        chunk runs across a sentence end (reads as garbled): {c}")
+        if res["crosses_sentence"]:
+            print("        fix: break chunks at sentence ends (scripts/captions.py --script)")
+        return 1 if res["status"] == "FAIL" else 0
     if a.cmd == "brand":
         from medialab import brand as brandkit
         p = Path(a.file)

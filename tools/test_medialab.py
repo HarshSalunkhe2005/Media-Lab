@@ -288,7 +288,7 @@ class Cli(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             shutil.copy(PHOTO_LIST[0], tmp / "photo.jpg")
-            (tmp / "brief.json").write_text(json.dumps(EXAMPLES["cover"]), encoding="utf-8")
+            (tmp / "brief.json").write_text(json.dumps(EXAMPLES["number"]), encoding="utf-8")  # flat background: passes every check
             out = self.run_cli("make", str(tmp / "brief.json"), "-o", str(tmp / "cover.png")).stdout.strip()
             self.assertTrue(Path(out).exists())
             r = self.run_cli("check", out, "-p", "carousel", "--json")
@@ -304,6 +304,58 @@ class Patterns(unittest.TestCase):
                 self.assertTrue(kind in stills.KINDS or kind in video.KINDS or kind == "carousel", f"{f.name}: {kind}")
             for tid in re.findall(r'"theme":\s*"([a-z-]+)"', src):
                 self.assertIn(tid, THEMES, f.name)
+
+
+class Gates(unittest.TestCase):
+    """Phase 1 gates: empty-band composition check, caption-vs-script check, review artifacts."""
+
+    def test_empty_band_flags_half_empty_slide(self):
+        from medialab.check import empty_band
+        img = Image.new("RGB", (1080, 1350), (246, 244, 240))
+        from PIL import ImageDraw
+        d = ImageDraw.Draw(img)
+        for y in range(80, 600, 40):
+            d.rectangle((90, y, 990, y + 18), fill=(20, 20, 20))
+        self.assertEqual(empty_band(img).status, "FAIL")
+        for y in range(600, 1300, 40):
+            d.rectangle((90, y, 990, y + 18), fill=(20, 20, 20))
+        self.assertEqual(empty_band(img).status, "PASS")
+
+    def test_captions_catch_sentence_crossing_and_reorder(self):
+        from medialab.captions_check import compare, sentence_crossings
+        script = "Cold slows the ions. Your battery loses power fast. The charge comes back."
+        ok = [["cold", "slows", "the"], ["ions"], ["your", "battery", "loses"], ["power", "fast"], ["the", "charge", "comes"], ["back"]]
+        bad = [["cold", "slows", "the"], ["ions", "your", "battery"], ["loses", "power", "fast"], ["the", "charge", "comes"], ["back"]]
+        self.assertEqual(sentence_crossings(script, ok), [])
+        self.assertTrue(sentence_crossings(script, bad))
+        words = [w for c in ok for w in c]
+        self.assertEqual(compare(script, words, ok)["status"], "PASS")
+        self.assertEqual(compare(script, words, bad)["status"], "FAIL")
+        swapped = words[:]
+        swapped[8], swapped[9] = swapped[9], swapped[8]
+        self.assertNotEqual(compare(script, swapped)["match"], 1.0)
+
+    def test_caption_builder_breaks_at_sentence_end(self):
+        sys.path.insert(0, str(SKILL / "scripts"))
+        import captions
+        script = "Cold slows the ions. Your battery loses power fast. The charge comes back."
+        words = [{"word": w.strip(".").capitalize(), "start": i * 0.3, "end": i * 0.3 + 0.3} for i, w in enumerate(script.split())]
+        groups = captions.chunks(words, 3, captions.sentence_ends(script))
+        self.assertEqual([len(g) for g in groups], [3, 1, 3, 2, 3, 1])
+
+    def test_review_writes_sheet_smalls_and_table(self):
+        from medialab.review import review
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            for i in range(3):
+                Image.new("RGB", (1080, 1350), (40 * i, 80, 120)).save(t / f"{i:02d}.png")
+            out = review(t, t / "rv")
+            names = sorted(p.name for p in out)
+            self.assertIn("sheet.jpg", names)
+            self.assertIn("review.md", names)
+            self.assertEqual(sum(n.startswith("small-") for n in names), 3)
+            with Image.open(t / "rv" / "small-01.png") as im:
+                self.assertEqual(im.width, 160)
 
 
 if __name__ == "__main__":

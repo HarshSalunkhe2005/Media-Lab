@@ -110,3 +110,13 @@ import sys; sys.path.insert(0, "scripts")
 from medialab.make import build
 build({"kind": "thumbnail", "theme": "explainer", "words": "Stop doing this", "highlight": "stop"}, "thumb.png")
 ```
+
+## Review and caption gates (1.2)
+
+```bash
+python scripts/medialab review out/ -o work/review          # sheet.jpg, small-NN.png (160 px), review.md to fill
+python scripts/medialab captions script.txt captions.ass    # words, order, chunks crossing a sentence end; exit 1 on FAIL
+```
+
+`check` also reports **empty band**: the tallest empty horizontal block (WARN 30%, FAIL 40%). `make` enlarges and
+centres flat-background stills that leave one; pass `"fill": false` in the spec to keep the original layout.

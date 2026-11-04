@@ -2,7 +2,7 @@
 
 Measures what a script can measure honestly: canvas, aspect, duration, codec, pixel format, faststart,
 loudness and true peak, black or silent openings, detail inside the platform UI zones, and how much
-contrast survives at feed size. It does not judge taste: run playbook/critique.md and taste.md for that.
+contrast survives at feed size, and large empty bands (a frame that reads as unfinished). It does not judge taste: run playbook/critique.md and taste.md for that.
 
 Each check returns PASS, WARN or FAIL with the measured value and the fix.
 """
@@ -89,6 +89,24 @@ def feed_contrast(img: Image.Image) -> Result:
                   "" if st == "PASS" else "darken behind the text or raise text weight/size (formats/thumbnail.md)")
 
 
+def empty_band(img: Image.Image, label: str = "empty band") -> Result:
+    """Longest run of horizontal bands with almost no detail. Calibrated on the Phase 0 evals: slides and frames the
+    judges called "unfinished" ran 33-58% empty; every judged-good output stayed at or under 25%."""
+    g = ImageOps.grayscale(img).resize((120, max(12, round(120 * img.height / img.width))), Image.BOX)
+    e = g.filter(ImageFilter.GaussianBlur(1)).filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 18 else 0)
+    W, H, n = e.width, e.height, 12
+    run = best = 0
+    for i in range(n):
+        y0, y1 = round(i * H / n), round((i + 1) * H / n)
+        dens = sum(e.crop((2, y0, W - 2, y1)).histogram()[255:]) / max(1, (W - 4) * (y1 - y0))
+        run = run + 1 if dens < 0.01 else 0
+        best = max(best, run)
+    frac = best / n
+    st = "FAIL" if frac >= 0.40 else "WARN" if frac >= 0.30 else "PASS"
+    return Result(label, st, f"{frac:.0%} of the height is one empty block",
+                  "" if st == "PASS" else "fill the frame: move the hero up/down, enlarge it, or add the product visual (playbook/composition.md)")
+
+
 def file_size(path: Path, spec) -> Result | None:
     if "max_mb" not in spec:
         return None
@@ -168,6 +186,17 @@ def check_video(path: Path, spec) -> list[Result]:
         out.append(feed_contrast(img))
     finally:
         tmp.unlink(missing_ok=True)
+    # composition: sample the start, middle and end, report the emptiest frame
+    worst = None
+    for t in (min(1.0, dur / 2), dur / 2, max(0.0, dur - 0.5)):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(path), "-frames:v", "1", str(tmp)], check=True)
+        try:
+            r = empty_band(Image.open(tmp).convert("RGB"), f"empty band (frame at {t:.1f} s)")
+        finally:
+            tmp.unlink(missing_ok=True)
+        if worst is None or ["PASS", "WARN", "FAIL"].index(r.status) > ["PASS", "WARN", "FAIL"].index(worst.status):
+            worst = r
+    out.append(worst)
     return out
 
 
@@ -179,6 +208,10 @@ def check_image(path: Path, spec) -> list[Result]:
         out.append(fs)
     out += ui_zones(img, spec)
     out.append(feed_contrast(img))
+    r = empty_band(img)
+    if r.status != "PASS" and spec is PLATFORMS["story"]:  # stories leave room for stickers on purpose
+        r = Result(r.check, "WARN", r.value + " (story: fine only if this is the sticker space)", r.fix)
+    out.append(r)
     return out
 
 

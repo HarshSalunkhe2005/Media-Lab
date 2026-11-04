@@ -6,4 +6,4 @@
 
 Needs Pillow (pip install pillow) and ffmpeg on PATH for video. Fonts are bundled.
 """
-__version__ = "1.1.1"
+__version__ = "1.2.0"
