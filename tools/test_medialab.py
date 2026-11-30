@@ -64,6 +64,18 @@ def probe(path) -> dict:
     return {**j["streams"][0], "duration": float(j["format"]["duration"])}
 
 
+class EdgeCrop(unittest.TestCase):
+    def test_cut_element_warns_and_inset_passes(self):
+        from PIL import ImageDraw
+        from medialab.check import edge_crop
+        cut = Image.new("RGB", (1080, 1350), (240, 240, 240))
+        ImageDraw.Draw(cut).rectangle((200, 600, 800, 1349), fill=(20, 20, 20))
+        self.assertEqual(edge_crop(cut).status, "WARN")
+        ok = Image.new("RGB", (1080, 1350), (240, 240, 240))
+        ImageDraw.Draw(ok).rectangle((200, 600, 800, 1200), fill=(20, 20, 20))
+        self.assertEqual(edge_crop(ok).status, "PASS")
+
+
 class Fonts(unittest.TestCase):
     def test_every_bundled_font_loads(self):
         for kind, f in FONTS.items():

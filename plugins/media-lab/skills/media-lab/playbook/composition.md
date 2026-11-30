@@ -45,6 +45,9 @@ stories, a product video with no product. Restraint means one idea, not an empty
 - **Topic readable at 160 px.** Open `small-01.png` from `medialab review`. A stranger must be able to say what the
   video or post is about from that image alone. "-80%" alone fails: it reads as a sale. "DELETED 80% OF MY PORTFOLIO"
   passes.
+- **Story, not aftermath.** The thumbnail shows the transformation (before → after) or a person with stakes, not just
+  the destruction or the result alone. Every word on it comes from the title, script or brief: no invented claims
+  (`formats/thumbnail.md`, "Story rule").
 - **Title + thumbnail tell one story without repeating each other.** The thumbnail shows what the title leaves out.
 
 ## Captions

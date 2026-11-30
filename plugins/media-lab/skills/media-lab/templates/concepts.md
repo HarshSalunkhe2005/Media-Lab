@@ -8,5 +8,10 @@ Each option is a visual idea, not a layout. "Photo + text" is not an idea; "a ba
 | B | | | | |
 | C | | | | |
 
+For **thumbnails and covers**, add a scoring table (formats/thumbnail.md, "Story rule"):
+
+| # | Story at 160 px in one sentence | Shows before AND after (or person + stakes)? | Every word from the title/brief? | Cliché? (twist if yes) |
+|---|---|---|---|---|
+
 Picked: <A/B/C>, because <one sentence about fit with the audience and goal>
 Rejected: <one line each, saying why>

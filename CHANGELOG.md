@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow the plug
 ## 1.2.0
 
 ### Changed
+- Round 2: thumbnail story rule (before → after or person + stakes, never only the aftermath), concept scoring (story at
+  160 px, cliché test), no invented claims, and an `edge crop` WARN in `medialab check` for content cut by the frame edge.
 - SKILL.md is now a gated workflow with three modes (Make, Redesign, Critique). The steps are brief card → three
   concepts → render → frame-by-frame review → automated checks (any FAIL blocks) → critique → handoff, and each step
   writes an artifact. This came from the Phase 0 blind evals, where the skill lost 4 of 8 briefs to half-empty frames,

@@ -9,6 +9,19 @@
 - Make 2-3 genuinely different variants and use YouTube Test & Compare; it picks by watch-time share. Give each test enough impressions before deciding.
 - Never use a real person's face or a brand's logo without rights; never imply an endorsement.
 
+## Story rule (the thumbnail must tell the title's story)
+
+- Show the **transformation or the person with stakes**, never only the aftermath. A title about change ("I rebuilt X
+  and deleted 80%") needs both halves in one glance: before → after, problem → result, or a person reacting to the
+  moment it matters. A pile of crossed-out things shows the loss and not the point.
+- **No invented claims.** Every word and number on the thumbnail comes from the title, the script or the brief.
+  "48 HOURS" on a "one weekend" video is an invented claim; so is any stat, rank or promise the video doesn't deliver.
+  If you need a number, use the title's.
+- **Score the three concepts** (in `work/concepts.md`) before picking: (1) does it tell the title's story at 160 px
+  (look at the small image, say the story in one sentence); (2) cliché test: would a designer call it the default
+  image for this topic (red X grid, shocked face + arrow, rocket, brain, glowing gradient)? A cliché needs a
+  twist that changes what it shows, or it loses to the next concept.
+
 ## Text overlay checklist (thumbnails, covers, posters, on-video titles)
 
 - [ ] 0-4 words on thumbnails, max ~6 words for an on-video hook title, one line per idea

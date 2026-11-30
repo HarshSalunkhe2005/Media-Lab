@@ -1,0 +1,1 @@
+Scores (1-10): story 8, hero/density 8, legibility 8, originality 7, polish 7. Smell test: no photo/gradient, one typeface, no glow, text clear of subject, not a stamped template. Cliche twist: before/after instead of red-X pile. Verdict: ship. (Illustrated, not photo; acceptable for abstract subject.)

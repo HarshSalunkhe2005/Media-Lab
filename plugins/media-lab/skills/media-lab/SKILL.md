@@ -43,6 +43,10 @@ slide 1 or frame 1 (pick from `hooks/hooks.md`; packaging rules in `playbook/02-
 the script now (`playbook/03-script.md`). Pick one, and say why it fits the audience and goal better than the others.
 **Gate:** three genuinely different ideas; the pick has a hero element and a hook line.
 
+For a thumbnail or cover, score the three concepts as `formats/thumbnail.md` ("Story rule") says: story at 160 px,
+before → after or person + stakes, every word from the title or brief (no invented claims), cliché test. The pick must
+pass all four.
+
 Defaults that lost in blind evals, so don't pick them unless the concept table says why: a stock photo with
 left-aligned text when the subject is abstract; type-only for an offer, product or event; a half-empty slide sold as
 "restraint"; a thumbnail word that needs the title to make sense.
@@ -71,6 +75,7 @@ row by looking.** Checking one frame and assuming the rest is the most common fa
 - Topic readable at 160 px from `small-01.png` alone (write down which words survive).
 - No slide or frame with an empty half; a hero on every one.
 - Every brief-card requirement is visible (tick each row).
+- Thumbnail: every word on it is in the title or brief (quote the source of each); it shows the payoff, not only the problem.
 - Video: captions present on every spoken frame, and the end frame shows the name or the payoff.
 
 ## Step 5: automated checks → paste the output into review.md
@@ -79,6 +84,8 @@ row by looking.** Checking one frame and assuming the rest is the most common fa
   linkedin, story, reels, shorts, tiktok, x, yt-thumb, youtube.
 - Video with captions: `ML captions script.txt captions.ass`. It must PASS (right words, right order, no chunk
   crossing a sentence end).
+
+`edge crop` WARN means content runs off a frame edge (a mockup cut by the footer): fix it unless the crop is deliberate.
 
 **Any FAIL blocks the handoff.** Fix and re-run. Do not argue a FAIL away. If a check is truly wrong for this piece,
 say so in the handoff with the measured value, and still treat it as open. A WARN needs one line saying why it's acceptable.

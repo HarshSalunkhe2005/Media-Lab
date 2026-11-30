@@ -1,0 +1,1 @@
+Files: thumb.png (1280x720), work/make.py. Checks: 0 fail, 0 warn. Disclosures: none, all drawn in code, fictional, no photos or credits. Limit: "80%" shown as 16 of 20 cards, matches title. Not uploaded.

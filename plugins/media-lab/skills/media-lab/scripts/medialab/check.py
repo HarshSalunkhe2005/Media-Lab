@@ -107,6 +107,33 @@ def empty_band(img: Image.Image, label: str = "empty band") -> Result:
                   "" if st == "PASS" else "fill the frame: move the hero up/down, enlarge it, or add the product visual (playbook/composition.md)")
 
 
+def edge_crop(img: Image.Image, label: str = "edge crop") -> Result:
+    """Foreground that runs off one or two edges of a flat-background frame (a phone mockup cut by the footer, text
+    clipped at the margin). Full-bleed pictures (3-4 sides touched, or a non-flat background) are not flagged."""
+    g = ImageOps.grayscale(img).resize((160, max(16, round(160 * img.height / img.width))), Image.BOX)
+    W, H = g.size
+    px = g.load()
+    corners = sorted([px[1, 1], px[W - 2, 1], px[1, H - 2], px[W - 2, H - 2]])
+    if corners[-1] - corners[0] > 40:
+        return Result(label, "PASS", "background not flat (full-bleed picture)")
+    bg = corners[1]
+    sides = {"top": [px[x, 1] for x in range(W)], "bottom": [px[x, H - 2] for x in range(W)],
+             "left": [px[1, y] for y in range(H)], "right": [px[W - 2, y] for y in range(H)]}
+    hit = {}
+    for name, line in sides.items():
+        run = best = 0
+        for v in line:
+            run = run + 1 if abs(v - bg) > 28 else 0
+            best = max(best, run)
+        if best / len(line) >= 0.10:
+            hit[name] = best / len(line)
+    if not hit or len(hit) >= 3:
+        return Result(label, "PASS", "nothing cut by the frame edge")
+    side = ", ".join(f"{k} {v:.0%}" for k, v in hit.items())
+    return Result(label, "WARN", f"content runs off the frame edge ({side} of that edge)",
+                  "pull the element inside the margin, or crop it on purpose and say so (playbook/composition.md)")
+
+
 def file_size(path: Path, spec) -> Result | None:
     if "max_mb" not in spec:
         return None
@@ -212,6 +239,7 @@ def check_image(path: Path, spec) -> list[Result]:
     if r.status != "PASS" and spec is PLATFORMS["story"]:  # stories leave room for stickers on purpose
         r = Result(r.check, "WARN", r.value + " (story: fine only if this is the sticker space)", r.fix)
     out.append(r)
+    out.append(edge_crop(img))
     return out
 
 
