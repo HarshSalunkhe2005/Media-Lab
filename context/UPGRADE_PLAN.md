@@ -85,4 +85,4 @@ Weak (to be confirmed by Phase 0):
   "is it a cliché" before picking; (3) a collision / edge-crop WARN in `medialab check`; then re-run 03 (and later all 8 in Phase 5).
 - 30 Nov 21:20: **PAUSED mid Phase 1 round 2** (wrong project; Harsh meant UI Lab). Built and committed locally, NOT pushed: thumbnail story rule, concept scoring, no-invented-claims gate, `edge crop` WARN in `medialab check` (+test; 1.2.0 changelog).
   Skill thumbnail re-run is in `evals/runs/skill-p2/`; blind sheets in `evals/judge-p2/` (key `evals/results/phase2r-judge-key.json`).
-  Judges (Opus + Sonnet) were launched but not collected, so the verdict is unknown. To resume: judge the A/B sheets, save to `evals/results/`.
+  Judged after all: plain won thumbnail 2-0 again (bar not met, still 1 of 2). Verdict in `evals/results/phase1-round2.md`; round 3 ideas there.
