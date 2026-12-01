@@ -86,3 +86,4 @@ Weak (to be confirmed by Phase 0):
 - 30 Nov 21:20: **PAUSED mid Phase 1 round 2** (wrong project; Harsh meant UI Lab). Built and committed locally, NOT pushed: thumbnail story rule, concept scoring, no-invented-claims gate, `edge crop` WARN in `medialab check` (+test; 1.2.0 changelog).
   Skill thumbnail re-run is in `evals/runs/skill-p2/`; blind sheets in `evals/judge-p2/` (key `evals/results/phase2r-judge-key.json`).
   Judged after all: plain won thumbnail 2-0 again (bar not met, still 1 of 2). Verdict in `evals/results/phase1-round2.md`; round 3 ideas there.
+- 1 Dec 05:50: **Released 1.2.0** (Harsh: finish and push). Upgrade stops here: Phase 1 bar not met (carousel won, thumbnail lost twice). Round 3 ideas stay in evals/results/phase1-round2.md.
