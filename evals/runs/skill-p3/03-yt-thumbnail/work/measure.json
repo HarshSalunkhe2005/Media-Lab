@@ -1,0 +1,24 @@
+{
+ "DELETED": {
+  "width_px": 690,
+  "cap_height_px": 93,
+  "size": 136
+ },
+ "80%": {
+  "width_px": 693,
+  "cap_height_px": 208,
+  "size": 297
+ },
+ "label": {
+  "width_px": 516,
+  "bottom": 444
+ },
+ "badge": {
+  "box": [
+   48,
+   566,
+   502,
+   650
+  ]
+ }
+}
