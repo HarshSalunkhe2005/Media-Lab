@@ -197,6 +197,7 @@ export default function App() {
       <main>{page}</main>
       <footer>
         <p>Photos: CC0 / public domain via Openverse (credits in <code>patterns/assets/photos/credits.txt</code>). Names, teams and lines in examples are fictional.</p>
+        <p>Version {__VERSION__} · <a href={`${REPO}/blob/main/CHANGELOG.md`}>changelog</a></p>
         <p>For agents: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/patterns.json">patterns.json</a> · <a href="/worlds.json">worlds.json</a> · <a href="/for-claude.md">for-claude.md</a></p>
       </footer>
     </>

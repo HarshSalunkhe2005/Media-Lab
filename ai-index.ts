@@ -22,6 +22,7 @@ const REPO = 'https://github.com/HarshSalunkhe2005/Media-Lab'
 const SKILL = 'plugins/media-lab/skills/media-lab'
 
 const read = (rel: string) => readFileSync(resolve(__dirname, rel), 'utf-8')
+export const VERSION: string = JSON.parse(read('plugins/media-lab/.claude-plugin/plugin.json')).version
 const walk = (dir: string): string[] =>
   readdirSync(resolve(__dirname, dir)).flatMap((f) => {
     const p = join(dir, f)
@@ -100,6 +101,7 @@ function llms() {
     '# Media Lab', '',
     '> A reference library for making content (Shorts, Reels, carousels, thumbnails, captions, event media) with a procedure,',
     '> named style worlds, and patterns whose previews are real output of the repo\'s own Python + ffmpeg renderers.', '',
+    `Version ${VERSION}.`, '',
     `- **Claude: read ${SITE}/for-claude.md first.** It routes a brief to a world and the patterns to start from.`,
     `- Structured data: ${SITE}/patterns.json, ${SITE}/worlds.json. Everything in one file: ${SITE}/llms-full.txt`,
     `- Install as a Claude Code plugin: \`/plugin marketplace add HarshSalunkhe2005/Media-Lab\` then \`/plugin install media-lab@media-lab\``, '',

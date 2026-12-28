@@ -18,7 +18,7 @@ sys.path.insert(0, str(SKILL / "scripts"))
 from PIL import Image  # noqa: E402
 
 from medialab import stills, video  # noqa: E402
-from medialab.check import check  # noqa: E402
+from medialab.check import blinking, check  # noqa: E402
 from medialab.core import FONT_DIR, FONTS, contrast_ratio, font, wrap  # noqa: E402
 from medialab.examples import EXAMPLES  # noqa: E402
 from medialab.make import build  # noqa: E402
@@ -222,6 +222,17 @@ class Check(unittest.TestCase):
             self.assertEqual(res["first frame"], "FAIL")
             self.assertEqual(res["pixel format"], "FAIL")
             self.assertEqual(res["canvas"], "PASS")
+
+    @unittest.skipUnless(HAS_FF, "ffmpeg not on PATH")
+    def test_blinking_warns_strobe_fails_slow_fade_passes(self):
+        # brightness over time (T, seconds): a 1.4 s day/night loop, 5 flashes a second, one slow fade
+        cases = {"WARN": "80+70*sin(2*PI*T/1.4)", "FAIL": "80+70*sin(2*PI*T*5)", "PASS": "40+15*T"}
+        with tempfile.TemporaryDirectory() as tmp:
+            for want, lum in cases.items():
+                p = Path(tmp) / f"{want}.mp4"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=gray:s=108x192:r=30:d=8",
+                                "-vf", f"geq=lum='{lum}':cb=128:cr=128", "-pix_fmt", "yuv420p", "-c:v", "libx264", str(p)], check=True)
+                self.assertEqual(blinking(p).status, want)
 
 
 KITS = SKILL / "examples" / "brand"

@@ -120,3 +120,7 @@ python scripts/medialab captions script.txt captions.ass    # words, order, chun
 
 `check` also reports **empty band**: the tallest empty horizontal block (WARN 30%, FAIL 40%). `make` enlarges and
 centres flat-background stills that leave one; pass `"fill": false` in the spec to keep the original layout.
+
+For video it reports **blinking**: light/dark swings that repeat over at least a quarter of the frame. WARN when they repeat
+within 6 s (a fast day/night timelapse reads as a glitch), FAIL above three flashes a second (unsafe for photosensitive viewers).
+A WARN on a fast-cut edit is fine if the cuts are deliberate.

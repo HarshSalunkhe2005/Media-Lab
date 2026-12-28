@@ -7,7 +7,7 @@ Watch the exported file, not the timeline. Then check:
 - [ ] Hook is spoken AND on screen within 2 s
 - [ ] Captions: no word hidden under platform UI (safe zones), no line wider than ~80% of frame, no misspelled names
 - [ ] Audio: voice clearly above music, no clipping, loudness about -14 LUFS (`ffmpeg -i out.mp4 -af loudnorm=print_format=summary -f null -`)
-- [ ] No black frames or frozen frames at cuts
+- [ ] No black frames or frozen frames at cuts, and no blinking background (`medialab check` measures it)
 - [ ] Nothing copyrighted or third-party you do not have rights to; names in demos are fictional
 - [ ] Post copy humanized; facts sourced
 - [ ] Harsh approved before anything is posted
@@ -15,6 +15,10 @@ Watch the exported file, not the timeline. Then check:
 Grab proof frames: `ffmpeg -ss 1 -i out.mp4 -frames:v 1 check_1s.jpg` (repeat at a few timestamps) and look at them.
 
 ## Known bugs already solved
+- **A day/night timelapse looks like the background is blinking**: a 1.4 s light cycle behind a poem read as fog switching on
+  and off. Show time passing with slow things (snow building up, a candle burning down) and spread light changes over 2 s or more.
+- **A prop with its own text fights the poem**: a phone showing a chat beside handwritten lines gave viewers two things to read.
+  In a poem or quote video the poem is the only text on screen.
 - **Captions missing in render**: ffmpeg `subtitles=` filter on Windows chokes on absolute paths with `C:`. Run ffmpeg with
   `cwd` set to the job folder and pass a relative path; pass `fontsdir=` too.
 - **Zoompan jitter**: render stills at 2x output size before `zoompan`, then scale down.

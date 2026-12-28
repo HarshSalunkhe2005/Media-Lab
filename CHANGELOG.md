@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions follow the plugin (`plugins/media-lab/.claude-plugin/plugin.json`).
 
+## 1.3.0
+
+### Added
+- `medialab check`: a "blinking" check for video. WARN when a large part of the frame swings between light and dark again and
+  again within 6 s, FAIL above three flashes a second. It catches a fast day/night timelapse that reads as a glitch.
+- Two solved problems in `playbook/05-verify.md`, both from a finished poem reel: blinking backgrounds, and props whose own
+  text competes with the poem.
+- The site footer and `llms.txt` now show the version, so you can see which release is live.
+
+### Fixed
+- Updated build dependencies, including a moderate advisory in `semver` (build tooling only, not shipped with the skill).
+
 ## 1.2.0
 
 ### Changed

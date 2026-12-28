@@ -1,7 +1,7 @@
 """Pre-publish checks for an image or video against a platform spec (formats/specs.md).
 
 Measures what a script can measure honestly: canvas, aspect, duration, codec, pixel format, faststart,
-loudness and true peak, black or silent openings, detail inside the platform UI zones, and how much
+loudness and true peak, black or silent openings, blinking, detail inside the platform UI zones, and how much
 contrast survives at feed size, and large empty bands (a frame that reads as unfinished). It does not judge taste: run playbook/critique.md and taste.md for that.
 
 Each check returns PASS, WARN or FAIL with the measured value and the fix.
@@ -158,6 +158,51 @@ def _ff_filter(path: Path, af: str | None = None, vf: str | None = None, seconds
     return subprocess.run(args, capture_output=True, text=True).stderr
 
 
+def _swings(vals, th: float) -> list[int]:
+    """Indexes where a series turns around by at least th (a slow drift counts once, small flicker never)."""
+    turns, lo, hi, way = [], 0, 0, 0
+    for i, v in enumerate(vals):
+        if v > vals[hi]:
+            hi = i
+        if v < vals[lo]:
+            lo = i
+        if way >= 0 and vals[hi] - v >= th:
+            turns.append(hi)
+            way, lo = -1, i
+        elif way <= 0 and v - vals[lo] >= th:
+            turns.append(lo)
+            way, hi = 1, i
+    return turns
+
+
+def blinking(path: Path, fps: int = 15) -> Result:
+    """Repeated light/dark swings over a large part of the frame: a fast day/night timelapse or a strobe reads as a glitch."""
+    w, h, th = 6, 10, 26
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"fps={fps},scale={w}:{h}:flags=area,format=gray",
+                          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    n = len(raw) // (w * h)
+    turns = [_swings(raw[b:n * w * h:w * h], th) for b in range(w * h)]
+
+    def worst(seconds, need):  # largest share of the frame with `need` turns inside one window, and when
+        best = (0.0, 0.0)
+        for start in range(0, max(1, n), max(1, fps // 3)):
+            end = start + seconds * fps
+            share = sum(sum(start <= i < end for i in t) >= need for t in turns) / (w * h)
+            if share > best[0]:
+                best = (share, start / fps)
+        return best
+
+    share, at = worst(1, 7)  # more than three light/dark pairs in a second
+    if share >= 0.25:
+        return Result("blinking", "FAIL", f"over 3 flashes a second on {share:.0%} of the frame near {at:.0f} s",
+                      "remove the strobe: it is unsafe for people with photosensitive epilepsy")
+    share, at = worst(6, 5)
+    if share >= 0.25:
+        return Result("blinking", "WARN", f"brightness swings back and forth on {share:.0%} of the frame near {at:.0f} s",
+                      "hold one light level, or spread the change over 2 s or more (fine if these are deliberate cuts)")
+    return Result("blinking", "PASS", "no repeated light/dark swings")
+
+
 def check_video(path: Path, spec) -> list[Result]:
     info = _probe(path)
     v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
@@ -213,6 +258,7 @@ def check_video(path: Path, spec) -> list[Result]:
         out.append(feed_contrast(img))
     finally:
         tmp.unlink(missing_ok=True)
+    out.append(blinking(path))
     # composition: sample the start, middle and end, report the emptiest frame
     worst = None
     for t in (min(1.0, dur / 2), dur / 2, max(0.0, dur - 0.5)):
